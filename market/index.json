@@ -1,0 +1,80 @@
+{
+  "generated_by": "xwork",
+  "catalog": "builtin-metadata",
+  "plugins": [
+    {
+      "id": "xwork.file-hash",
+      "name": "文件哈希",
+      "version": "1.0.0",
+      "description": "计算文件 MD5 / SHA1 / SHA256 摘要。网络运维常用：校验配置包、固件、补丁的完整性，确认传输未损坏或未被篡改。",
+      "category": "文件处理",
+      "author": "xwork",
+      "permissions": [
+        "fs.read"
+      ],
+      "min_app": "0.1.0",
+      "manifest_version": 2,
+      "namespace": "hash",
+      "builtin": true,
+      "manifest": "plugins/xwork.file-hash/manifest.json",
+      "readme": "plugins/xwork.file-hash/README.md"
+    },
+    {
+      "id": "xwork.md-tools",
+      "name": "Markdown 小工具",
+      "version": "1.0.0",
+      "description": "统计 Markdown 字数、把 Markdown 导出为 HTML，并在首页给出一张全库统计卡片。同时是「命令 / 文件动作 / 首页卡片」三类扩展点的参考实现。",
+      "category": "示例",
+      "author": "xwork",
+      "permissions": [
+        "fs.read",
+        "fs.write"
+      ],
+      "min_app": "0.1.0",
+      "manifest_version": 2,
+      "namespace": "md",
+      "builtin": true,
+      "manifest": "plugins/xwork.md-tools/manifest.json",
+      "readme": "plugins/xwork.md-tools/README.md"
+    },
+    {
+      "id": "xwork.sdk-v3-demo",
+      "name": "SDK v3 综合示例插件",
+      "version": "1.0.0",
+      "description": "v3 清单的参考实现：任务面板、自动化面板、自定义流程节点、隔离 KV 与模型调用，并演示停用时的零残留清理。默认不启用；它会申请全局注入权限，只在照着写 v3 插件时对照使用。",
+      "category": "示例",
+      "author": "xwork",
+      "permissions": [
+        "ai.call",
+        "pm.extend",
+        "automation.extend",
+        "ui.inject",
+        "ui.inject_global"
+      ],
+      "min_app": "0.1.0",
+      "manifest_version": 3,
+      "namespace": "sdkv3",
+      "builtin": true,
+      "manifest": "plugins/xwork.sdk-v3-demo/manifest.json",
+      "readme": "plugins/xwork.sdk-v3-demo/README.md"
+    },
+    {
+      "id": "xwork.text-tools",
+      "name": "文本工具",
+      "version": "1.0.0",
+      "description": "文本处理：编码检测、行数/字数统计、Base64 编解码、JSON 格式化、按行去重。文件页右键对 .txt/.log/.json/.md 等文本文件可用。",
+      "category": "文本处理",
+      "author": "xwork",
+      "permissions": [
+        "fs.read",
+        "fs.write"
+      ],
+      "min_app": "0.1.0",
+      "manifest_version": 2,
+      "namespace": "text",
+      "builtin": true,
+      "manifest": "plugins/xwork.text-tools/manifest.json",
+      "readme": "plugins/xwork.text-tools/README.md"
+    }
+  ]
+}

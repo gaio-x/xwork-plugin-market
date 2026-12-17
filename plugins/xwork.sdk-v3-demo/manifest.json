@@ -1,0 +1,96 @@
+{
+  "id": "xwork.sdk-v3-demo",
+  "name": "SDK v3 综合示例插件",
+  "version": "1.0.0",
+  "manifestVersion": 3,
+  "namespace": "sdkv3",
+  "builtin": true,
+  "description": "v3 清单的参考实现：任务面板、自动化面板、自定义流程节点、隔离 KV 与模型调用，并演示停用时的零残留清理。默认不启用；它会申请全局注入权限，只在照着写 v3 插件时对照使用。",
+  "entry": "backend.py",
+  "engines": {
+    "xwork": ">=0.1.0"
+  },
+  "dependencies": {
+    "python": ["json"],
+    "plugins": []
+  },
+  "permissions": [
+    "ai.call",
+    "pm.extend",
+    "automation.extend",
+    "ui.inject",
+    "ui.inject_global"
+  ],
+  "contributes": {
+    "commands": [
+      "sdkv3.run_demo",
+      "sdkv3.kv_status"
+    ],
+    "panels": [
+      {
+        "id": "sdkv3-pm-panel",
+        "title": "SDK v3 · 任务建议",
+        "slot": "pm",
+        "entry": "panel.html",
+        "height": 130
+      },
+      {
+        "id": "sdkv3-flow-panel",
+        "title": "SDK v3 · 节点统计",
+        "slot": "automation",
+        "entry": "panel.html",
+        "height": 130
+      }
+    ],
+    "menus": [
+      {
+        "id": "sdkv3-flow-btn",
+        "label": "运行 SDK v3 示例",
+        "location": "page.toolbar",
+        "page": "automation",
+        "command": "sdkv3.run_demo"
+      }
+    ],
+    "injects": [
+      {
+        "id": "sdkv3.css",
+        "type": "css",
+        "entry": "inject.css",
+        "scope": ["pm", "automation"],
+        "description": "为示例插件注入轻量边框标记"
+      },
+      {
+        "id": "sdkv3.js",
+        "type": "js",
+        "entry": "inject.js",
+        "scope": ["pm", "automation"],
+        "description": "挂入轻量属性标记并在停用时自动清理"
+      }
+    ],
+    "flow_nodes": [
+      {
+        "kind": "sdkv3.summarize",
+        "label": "SDK v3 文本摘要",
+        "category": "插件",
+        "description": "调用子包助手或 AI 通道为输入 items 生成摘要并写入插件 KV",
+        "params": [
+          {"key": "mode", "label": "模式(local|ai)", "type": "text", "def": "local"}
+        ]
+      }
+    ],
+    "providers": [
+      {
+        "seam": "pm.task.enrich",
+        "id": "demo-enrich",
+        "label": "SDK v3 任务提示",
+        "priority": 10
+      },
+      {
+        "seam": "automation.node.audit",
+        "id": "demo-audit",
+        "label": "SDK v3 节点审计",
+        "priority": 10
+      }
+    ]
+  }
+}

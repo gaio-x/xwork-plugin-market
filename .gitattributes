@@ -1,0 +1,9 @@
+# 市场索引与签名必须「逐字节原样」存储。
+#
+# 索引签名（market/index.json.sig）是对 index.json 的字节做 Ed25519 签名。
+# Windows 上 git 默认 autocrlf=true 会把工作区的 CRLF 转成 LF 再入库，
+# 「签名时算的字节」和「客户端下载到的字节」就会不一致，导致验签失败。
+# 因此显式关闭这两类文件的行尾转换与文本处理。
+
+market/index.json    -text
+market/*.sig         -text

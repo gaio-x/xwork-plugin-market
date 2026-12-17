@@ -1,0 +1,40 @@
+{
+  "id": "xwork.file-hash",
+  "builtin": true,
+  "name": "文件哈希",
+  "version": "1.0.0",
+  "manifestVersion": 2,
+  "namespace": "hash",
+  "engines": { "xwork": ">=0.1.0" },
+  "description": "计算文件 MD5 / SHA1 / SHA256 摘要。网络运维常用：校验配置包、固件、补丁的完整性，确认传输未损坏或未被篡改。",
+  "entry": "backend.py",
+  "permissions": ["fs.read"],
+  "contributes": {
+    "commands": ["hash.md5", "hash.sha1", "hash.sha256"],
+    "file_actions": [
+      {
+        "id": "hash.md5",
+        "label": "计算 MD5",
+        "command": "hash.md5",
+        "when": "is_dir == false",
+        "args": { "path": "${path}" }
+      },
+      {
+        "id": "hash.sha256",
+        "label": "计算 SHA256",
+        "command": "hash.sha256",
+        "when": "is_dir == false",
+        "args": { "path": "${path}" }
+      },
+      {
+        "id": "hash.sha1",
+        "label": "计算 SHA1",
+        "command": "hash.sha1",
+        "when": "is_dir == false",
+        "args": { "path": "${path}" }
+      }
+    ],
+    "cards": [],
+    "pages": []
+  }
+}

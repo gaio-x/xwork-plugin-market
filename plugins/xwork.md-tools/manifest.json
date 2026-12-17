@@ -1,0 +1,40 @@
+{
+  "id": "xwork.md-tools",
+  "builtin": true,
+  "name": "Markdown 小工具",
+  "version": "1.0.0",
+  "manifestVersion": 2,
+  "namespace": "md",
+  "engines": { "xwork": ">=0.1.0" },
+  "description": "统计 Markdown 字数、把 Markdown 导出为 HTML，并在首页给出一张全库统计卡片。同时是「命令 / 文件动作 / 首页卡片」三类扩展点的参考实现。",
+  "entry": "backend.py",
+  "permissions": ["fs.read", "fs.write"],
+  "contributes": {
+    "commands": ["md.stats", "md.export_html", "md.count_all"],
+    "file_actions": [
+      {
+        "id": "md.export_html",
+        "label": "导出为 HTML",
+        "command": "md.export_html",
+        "when": "ext in [.md]",
+        "args": { "path": "${path}" }
+      },
+      {
+        "id": "md.count_one",
+        "label": "统计字数",
+        "command": "md.stats",
+        "when": { "ext": [".md", ".markdown", ".txt"] },
+        "args": { "path": "${path}" }
+      }
+    ],
+    "cards": [
+      {
+        "id": "md.count_card",
+        "title": "Markdown 统计",
+        "description": "统计挂载目录里的 Markdown 文件数与前两层目录字数",
+        "command": "md.count_all"
+      }
+    ],
+    "pages": []
+  }
+}

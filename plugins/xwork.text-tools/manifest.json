@@ -1,0 +1,53 @@
+{
+  "id": "xwork.text-tools",
+  "builtin": true,
+  "name": "文本工具",
+  "version": "1.0.0",
+  "manifestVersion": 2,
+  "namespace": "text",
+  "engines": { "xwork": ">=0.1.0" },
+  "description": "文本处理：编码检测、行数/字数统计、Base64 编解码、JSON 格式化、按行去重。文件页右键对 .txt/.log/.json/.md 等文本文件可用。",
+  "entry": "backend.py",
+  "permissions": ["fs.read", "fs.write"],
+  "contributes": {
+    "commands": [
+      "text.stats",
+      "text.base64_encode",
+      "text.base64_decode",
+      "text.json_format",
+      "text.dedup_lines"
+    ],
+    "file_actions": [
+      {
+        "id": "text.stats",
+        "label": "统计行数/字数",
+        "command": "text.stats",
+        "when": "ext in [.txt, .log, .md, .markdown, .json, .csv, .cfg, .conf, .ini, .xml, .yaml, .yml]",
+        "args": { "path": "${path}" }
+      },
+      {
+        "id": "text.dedup_lines",
+        "label": "按行去重（另存）",
+        "command": "text.dedup_lines",
+        "when": "ext in [.txt, .log, .csv, .cfg, .conf, .ini]",
+        "args": { "path": "${path}" }
+      },
+      {
+        "id": "text.json_format",
+        "label": "格式化 JSON（另存）",
+        "command": "text.json_format",
+        "when": "ext == .json",
+        "args": { "path": "${path}" }
+      },
+      {
+        "id": "text.base64_encode",
+        "label": "Base64 编码（另存）",
+        "command": "text.base64_encode",
+        "when": "ext in [.txt, .log, .md, .cfg, .conf, .ini]",
+        "args": { "path": "${path}" }
+      }
+    ],
+    "cards": [],
+    "pages": []
+  }
+}
