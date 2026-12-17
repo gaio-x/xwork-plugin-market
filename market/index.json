@@ -1,6 +1,6 @@
 {
   "generated_by": "xwork",
-  "catalog": "builtin-metadata",
+  "catalog": "builtin-plugins",
   "plugins": [
     {
       "id": "xwork.file-hash",
@@ -17,7 +17,12 @@
       "namespace": "hash",
       "builtin": true,
       "manifest": "plugins/xwork.file-hash/manifest.json",
-      "readme": "plugins/xwork.file-hash/README.md"
+      "readme": "plugins/xwork.file-hash/README.md",
+      "download": "plugins/xwork.file-hash/xwork.file-hash-1.0.0.zip",
+      "sha256": "e87c93f113a2f4f8106a2319af933838e1986d52c833693b425b1e3752b04332",
+      "size": 3175,
+      "signature": "signed",
+      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     },
     {
       "id": "xwork.md-tools",
@@ -35,7 +40,12 @@
       "namespace": "md",
       "builtin": true,
       "manifest": "plugins/xwork.md-tools/manifest.json",
-      "readme": "plugins/xwork.md-tools/README.md"
+      "readme": "plugins/xwork.md-tools/README.md",
+      "download": "plugins/xwork.md-tools/xwork.md-tools-1.0.0.zip",
+      "sha256": "2ebe3ce42e980e1b7ac0d23536d402378f2bc7b854fb09d39d1bf8624fffdf03",
+      "size": 4916,
+      "signature": "signed",
+      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     },
     {
       "id": "xwork.sdk-v3-demo",
@@ -56,7 +66,12 @@
       "namespace": "sdkv3",
       "builtin": true,
       "manifest": "plugins/xwork.sdk-v3-demo/manifest.json",
-      "readme": "plugins/xwork.sdk-v3-demo/README.md"
+      "readme": "plugins/xwork.sdk-v3-demo/README.md",
+      "download": "plugins/xwork.sdk-v3-demo/xwork.sdk-v3-demo-1.0.0.zip",
+      "sha256": "030f49285b24b141b185e4caf35461a3d6b77047204e984760569ddfba27929a",
+      "size": 5441,
+      "signature": "signed",
+      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     },
     {
       "id": "xwork.text-tools",
@@ -74,7 +89,12 @@
       "namespace": "text",
       "builtin": true,
       "manifest": "plugins/xwork.text-tools/manifest.json",
-      "readme": "plugins/xwork.text-tools/README.md"
+      "readme": "plugins/xwork.text-tools/README.md",
+      "download": "plugins/xwork.text-tools/xwork.text-tools-1.0.0.zip",
+      "sha256": "6f63d93b90efec8236bd4c1dd97d9803afc1ff8efefd7727eb2cf1d31d9b4d95",
+      "size": 4510,
+      "signature": "signed",
+      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     }
   ]
 }
