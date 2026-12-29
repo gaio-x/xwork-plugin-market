@@ -1,9 +1,12 @@
 {
   "id": "git-radar",
   "name": "Git 仓库与 CI 动态雷达",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "manifestVersion": 3,
   "namespace": "gitradar",
+  "engines": {
+    "xwork": ">=2.0.0"
+  },
   "description": "统一追踪 GitHub 与自建 Gitea 仓库的新版本 Release、待处理 Issue/PR 与 CI 构建失败动态，并将关键告警自动汇聚至 Xwork 信息中心与通知中心。",
   "entry": "backend.py",
   "builtin": false,

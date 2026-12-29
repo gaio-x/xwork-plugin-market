@@ -1,127 +1,39 @@
-# Xwork · 插件市场（内置插件）
+# Xwork 官方插件市场
 
-本仓库是「Xwork」插件市场的内置插件仓库，托管内置插件的清单（`manifest.json`）、
-市场元数据（`market/index.json` 及其签名）、描述与使用说明（`README.md`），以及由
-Xwork 内置插件打包并签名的安装包（`<插件id>-<版本>.zip`）。
+本地优先桌面工作台 **Xwork（v2.0.0+）** 的官方在线插件市场数据仓库。所有插件包与市场索引均采用 **Ed25519** 签名与 **SHA-256** 完整性校验，并在 Xwork 主程序内开箱直连。
 
-## 目录结构
+## 官方插件清单（v2.0.0 · 需 Xwork >= 2.0.0）
 
+| 插件 | ID | 分类 | 分发形态 | 核心能力 |
+|---|---|---|---|---|
+| **信息中心** | `info-hub` | 效率与信息 | 随包内置 + 市场同步 | 本地优先的外部信息源聚合与阅读台，支持 RSS/Atom、JSON Feed、本地 Webhook 与插件推送，一键转为任务、问题单或入库笔记 |
+| **服务巡检** | `service-watch` | 运维与监控 | 随包内置 + 市场同步 | 本地静默拨测 HTTP/HTTPS、TCP 端口与 TLS 证书到期状态；异常自动推送至信息中心与通知中心，并贡献自动化画布节点 |
+| **剪贴板与片段库** | `clip-snippets` | 效率与信息 | 官方市场按需安装 | 本地剪贴板历史归档与参数化运维/开发片段库，支持 `{{变量:默认值}}` 即时填参复制与凭据自动脱敏 |
+| **本地数据表浏览器** | `data-studio` | 数据与开发 | 官方市场按需安装 | 免配置查看本地 SQLite、CSV、TSV 与 JSON 数据表，支持只读 SQL 查询、字段统计、CSV 导出与 AI 辅助写 SQL |
+| **Git 仓库与 CI 动态雷达** | `git-radar` | 数据与开发 | 官方市场按需安装 | 追踪 GitHub 与自建 Gitea 仓库的新版本 Release、开放 Issue/PR 与 CI 失败告警，自动汇聚至信息中心 |
+
+## 安装与使用
+
+1. 启动 **Xwork v2.0.0+**，打开底部 Dock 或应用总览中的 **「插件」** 窗口。
+2. 切换至 **「插件市场」** 页签，点击目标插件右侧的 **「下载安装」**（自动完成下载、Ed25519 验签与 SHA-256 核验）。
+3. 切回 **「已安装」** 页签，审阅权限声明后点击 **「启用」**，即可从应用总览打开插件功能窗口或右键固定到 Dock。
+
+## 开发与合规要求（v2.0.0+）
+
+- **Manifest v3 + 版本约束**：功能窗口插件须声明 `"manifestVersion": 3` 与 `"engines": { "xwork": ">=2.0.0" }`。
+- **macOS 27 视觉与交互统一**：窗口 HTML 须引入 `/web/styles/plugin-base.css` 与 `/web/plugin-ui-sdk.js`，使用 Design Token 与 `data-surface` 底面语义槽，零字面色值，禁止调用浏览器原生 `alert/confirm/prompt`（统一走 `XworkPlugin.ui.confirm()` / `openSheet()` / `toast()`），自动实时同步主程序明暗主题、8 套强调色、高对比度、密度、缩放、圆角、动效与低耗设置。
+- **完整自包含开发文档**：可在 Xwork「插件 → 插件开发说明」中直接在线阅读并一键下载最新 `.md` 指南。
+
+## 仓库结构
+
+```text
+market/
+├── index.json         # 官方插件目录索引（UTF-8 / LF）
+└── index.json.sig     # 索引 Ed25519 签名
+plugins/
+└── <plugin-id>/
+    ├── manifest.json  # 插件清单快照
+    ├── icon.svg       # 插件矢量图标
+    ├── README.md      # 插件说明
+    └── <id>-2.0.0.zip # 含包内 signature.json 的签名安装包
 ```
-.
-├── README.md
-├── market/
-│   ├── index.json              # 市场索引（唯一入口，程序从这里开始读）
-│   └── index.json.sig          # 索引的 Ed25519 签名（对 index.json 原始字节签名）
-└── plugins/
-    └── <插件id>/
-        ├── manifest.json       # 插件清单（与 Xwork 内置插件一致）
-        ├── README.md           # 描述与使用说明
-        └── <插件id>-<版本>.zip  # 安装包（含 manifest.json、backend.py 等实现文件与 signature.json）
-```
-
-## 条目组织方式
-
-- **一个插件一个目录**：`plugins/<插件id>/`，目录名、`manifest.json` 的 `id`、索引条目的 `id` 三者必须一致。
-  内置插件在 Xwork 源码目录里用短名（如 `plugins/md-tools`），其 `id` 是 `xwork.md-tools`，市场目录按 `id` 命名。
-- **插件清单** `manifest.json`：从 Xwork 内置插件的 `manifest.json` 原样同步，是名称、版本、描述、权限、
-  扩展点声明的唯一真源（含 `builtin: true`、`manifestVersion`、`namespace`、`engines.xwork`、`entry`、`permissions`、`contributes` 等字段）。
-- **使用说明** `README.md`：对应 Xwork 插件详情里的「插件说明」，写清插件做什么、怎么用、提供哪些能力、权限与安全边界。
-- **安装包** `<插件id>-<版本>.zip`：用 `tools/publish_plugin.py` 从 Xwork 内置插件目录打包生成，包内包含
-  `manifest.json`、入口 `backend.py`、页面/静态资源、`README.md` 与 `signature.json`（对包内「relpath → sha256」清单的 Ed25519 签名）。
-- **市场索引** `market/index.json`：列出全部内置插件条目的元数据、下载路径与摘要，客户端从 `main` 分支拉取；
-  `market/index.json.sig` 是对索引字节的 Ed25519 签名，客户端用内置受信公钥验签。
-
-## 当前条目
-
-| id | 名称 | 版本 | 分类 | 清单版本 | 权限 | 说明 |
-|---|---|---|---|---|---|---|
-| `xwork.file-hash` | 文件哈希 | 1.0.0 | 文件处理 | v2 | `fs.read` | 计算文件 MD5 / SHA1 / SHA256 摘要，校验配置包、固件、补丁完整性 |
-| `xwork.md-tools` | Markdown 小工具 | 1.0.0 | 示例 | v2 | `fs.read`、`fs.write` | 统计 Markdown 字数、导出 HTML、首页统计卡片 |
-| `xwork.sdk-v3-demo` | SDK v3 综合示例插件 | 1.0.0 | 示例 | v3 | `ai.call`、`pm.extend`、`automation.extend`、`ui.inject`、`ui.inject_global` | v3 清单参考实现：面板、流程节点、能力缝、KV 与模型调用 |
-| `xwork.text-tools` | 文本工具 | 1.0.0 | 文本处理 | v2 | `fs.read`、`fs.write` | 编码检测、行数/字数统计、Base64 编解码、JSON 格式化、按行去重 |
-
-## 元数据格式（`market/index.json`）
-
-```json
-{
-  "generated_by": "xwork",
-  "catalog": "builtin-plugins",
-  "plugins": [
-    {
-      "id": "xwork.file-hash",
-      "name": "文件哈希",
-      "version": "1.0.0",
-      "description": "计算文件 MD5 / SHA1 / SHA256 摘要。网络运维常用：校验配置包、固件、补丁的完整性，确认传输未损坏或未被篡改。",
-      "category": "文件处理",
-      "author": "xwork",
-      "permissions": ["fs.read"],
-      "min_app": "0.1.0",
-      "manifest_version": 2,
-      "namespace": "hash",
-      "builtin": true,
-      "manifest": "plugins/xwork.file-hash/manifest.json",
-      "readme": "plugins/xwork.file-hash/README.md",
-      "download": "plugins/xwork.file-hash/xwork.file-hash-1.0.0.zip",
-      "sha256": "e87c93f113a2f4f8106a2319af933838e1986d52c833693b425b1e3752b04332",
-      "size": 3175,
-      "signature": "signed",
-      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
-    }
-  ]
-}
-```
-
-| 字段 | 必填 | 说明 |
-|---|---|---|
-| `id` | 是 | 插件唯一标识，须与 `manifest.json` 的 `id` 及目录名一致 |
-| `name` | 是 | 展示名，取自 `manifest.json` |
-| `version` | 是 | 插件自己的语义化版本，与主程序版本无关 |
-| `description` | 是 | 条目描述，取自 `manifest.json` 的 `description`，市场列表与搜索使用 |
-| `download` | 可安装条目必填 | zip 相对仓库根的路径，如 `plugins/<id>/<id>-<版本>.zip` |
-| `sha256` | 可安装条目必填 | zip 文件的 SHA-256，客户端下载后强校验 |
-| `size` | 否 | zip 字节数 |
-| `signature` / `publisher` | 否 | 包签名状态（`signed` / `none`）与签名公钥，仅展示与审计 |
-| `category` | 否 | 分类，市场页按此分组/筛选 |
-| `author` | 否 | 发布者 |
-| `permissions` | 否 | 申请的权限清单，仅展示；实际授权仍在本机启用时逐项确认 |
-| `min_app` | 否 | 最低主程序版本，取自 `engines.xwork`（当前为 `0.1.0`） |
-| `manifest_version` | 否 | 清单版本（v2 / v3） |
-| `namespace` | 否 | 清单声明的命名空间 |
-| `builtin` | 否 | 是否随 Xwork 内置分发，本仓库条目均为 `true` |
-| `manifest` | 否 | 条目清单文件相对仓库根的路径 |
-| `readme` | 否 | 条目使用说明相对仓库根的路径 |
-
-### 可安装条目与只读清单条目
-
-- 同时具备 `id` / `name` / `version` / `download` / `sha256` 的条目是**可安装条目**：客户端下载 zip 并校验
-  `sha256`、包签名与清单后落盘，默认禁用，由用户手动启用并授权。
-- 没有 `download` / `sha256`、但带 `builtin: true` 或 `manifest` / `readme` 标记的条目是**只读清单条目**：
-  客户端会在市场页展示名称、描述、权限与说明，但不提供下载与安装（`installable: false`）。
-- 两者都不满足的残缺条目会被客户端跳过。
-
-## 说明更新方式
-
-1. **描述与基础元数据**：以 Xwork 内置插件的 `manifest.json` 为唯一真源。修改 `name` / `version` /
-   `description` / `permissions` 时，同步更新 `plugins/<id>/manifest.json` 与 `market/index.json` 对应条目，
-   两处 `description` 保持逐字一致。
-2. **使用说明**：直接编辑 `plugins/<id>/README.md`；顶部「版本 / 命名空间 / 权限」行须与 `manifest.json` 一致。
-3. **版本升级或代码变更**：重新用 `python tools/publish_plugin.py <Xwork 内置插件目录> --sign-key <私钥hex>`
-   打包生成 `<id>-<版本>.zip`，替换 `plugins/<id>/` 下的旧包；同步 `manifest.json` 的 `version`、索引条目的
-   `version` / `download` / `sha256` / `size`、`README.md` 顶部版本号；若 `engines.xwork` 变化，同步更新 `min_app`。
-4. **新增条目**：新建 `plugins/<id>/manifest.json`、`plugins/<id>/README.md` 与安装包，在 `market/index.json`
-   的 `plugins` 数组登记条目（按 `id` 排序）。
-5. **移除条目**：删除 `plugins/<id>/` 目录及索引中对应条目。
-6. **重新签名**：每次改动 `market/index.json` 后重新生成 `market/index.json.sig`（Ed25519，格式
-   `{"pubkey": "...", "sig": "...", "algo": "ed25519"}`，对 `index.json` 原始字节签名）。
-   索引须保持 UTF-8 + LF，`.gitattributes` 已对 `market/index.json` 与 `market/*.sig` 关闭行尾转换。
-7. **提交前自检**：JSON 合法、`id` / 目录名 / 清单一致、README 与清单元数据一致、每个 zip 的 `sha256` / `size`
-   与索引一致且包签名可验；随后提交并推送到 `main`，客户端拉取索引后即生效。
-
-## 客户端读取与展示
-
-- 拉取 `market/index.json`：默认按 gh-proxy.com → ghproxy.net → raw.githubusercontent.com 多镜像降级。
-- 校验 `market/index.json.sig`：Ed25519 签名，受信公钥内置于客户端；签名不通过时拒绝使用索引。
-- 市场页按 `category` 分组/筛选，支持按名称、`id`、描述搜索；卡片展示名称、分类、版本、描述与权限徽标。
-- 内置插件随主程序分发，市场条目通常显示「已安装」；未安装时点「下载」把 zip 存到本机，再用「导入插件」安装。
-- 插件详情里的「插件说明」读取插件目录中的 `README.md`。
-- 内置插件启用前仍会逐项确认权限，高危权限默认拒绝，启用后才会加载代码。

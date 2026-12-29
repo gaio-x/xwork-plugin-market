@@ -1,9 +1,12 @@
 {
   "id": "info-hub",
   "name": "信息中心",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "manifestVersion": 3,
   "namespace": "infohub",
+  "engines": {
+    "xwork": ">=2.0.0"
+  },
   "description": "本地优先的外部信息源聚合与阅读工作台：支持 RSS/Atom、JSON Feed、本地 Webhook 与插件动态接入，一键转为任务、问题单或入库笔记。",
   "entry": "backend.py",
   "builtin": true,

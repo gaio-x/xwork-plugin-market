@@ -1,9 +1,12 @@
 {
   "id": "service-watch",
   "name": "服务巡检",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "manifestVersion": 3,
   "namespace": "svcwatch",
+  "engines": {
+    "xwork": ">=2.0.0"
+  },
   "description": "本地静默拨测站点、内网接口、TCP 端口与 HTTPS 证书到期状态；异常自动推送至信息中心、通知中心与工作台异常卡，并支持自动化画布编排。",
   "entry": "backend.py",
   "builtin": true,

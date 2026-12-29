@@ -1,9 +1,12 @@
 {
   "id": "data-studio",
   "name": "本地数据表浏览器",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "manifestVersion": 3,
   "namespace": "datastudio",
+  "engines": {
+    "xwork": ">=2.0.0"
+  },
   "description": "免配置查看本地 SQLite（.db/.sqlite/.sqlite3）、CSV、TSV 与 JSON 数据表；支持只读 SQL 查询、字段统计、一键导出 CSV 与 AI 辅助写 SQL。",
   "entry": "backend.py",
   "builtin": false,

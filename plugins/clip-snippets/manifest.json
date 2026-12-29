@@ -1,9 +1,12 @@
 {
   "id": "clip-snippets",
   "name": "剪贴板与片段库",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "manifestVersion": 3,
   "namespace": "clipsnip",
+  "engines": {
+    "xwork": ">=2.0.0"
+  },
   "description": "本地剪贴板历史归档与可参数化运维/开发常用片段库，支持 {{变量:默认值}} 即时填参复制、敏感凭据自动脱敏与 JSON 导入导出。",
   "entry": "backend.py",
   "builtin": false,
