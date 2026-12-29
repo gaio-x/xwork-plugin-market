@@ -22,8 +22,8 @@
       "manifest": "plugins/info-hub/manifest.json",
       "readme": "plugins/info-hub/README.md",
       "download": "plugins/info-hub/info-hub-1.0.0.zip",
-      "sha256": "6c2e094d558b9b6d0534cb41a80218750d3e6e17f293ebf3917c4112701f2820",
-      "size": 11045,
+      "sha256": "13f74b338be4f817bef4ed1645819387d47846700ea2fb42e991b0241fe6565c",
+      "size": 11141,
       "signature": "signed",
       "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     }
