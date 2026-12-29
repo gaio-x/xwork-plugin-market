@@ -1,0 +1,103 @@
+{
+  "id": "service-watch",
+  "name": "服务巡检",
+  "version": "1.0.0",
+  "manifestVersion": 3,
+  "namespace": "svcwatch",
+  "description": "本地静默拨测站点、内网接口、TCP 端口与 HTTPS 证书到期状态；异常自动推送至信息中心、通知中心与工作台异常卡，并支持自动化画布编排。",
+  "entry": "backend.py",
+  "builtin": true,
+  "permissions": ["ui.inject", "network", "automation.extend"],
+  "optional_permissions": ["ai.call"],
+  "icon": {
+    "svg": "icon.svg",
+    "tone": "green"
+  },
+  "contributes": {
+    "commands": [
+      "svcwatch.run_all",
+      "svcwatch.probe_one"
+    ],
+    "flow_nodes": [
+      {
+        "kind": "svcwatch.probe",
+        "label": "服务健康巡检",
+        "category": "巡检",
+        "description": "对指定 HTTP/HTTPS/TCP/TLS 目标执行一次实时拨测并返回状态与耗时",
+        "params": [
+          { "key": "kind", "label": "探针类型(http/tcp/tls)", "type": "string", "default": "http" },
+          { "key": "target", "label": "目标地址", "type": "string", "default": "https://example.com" },
+          { "key": "timeout", "label": "超时秒数", "type": "number", "default": 8 }
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "id": "main",
+        "title": "服务巡检",
+        "entry": "window.html",
+        "icon": {
+          "svg": "icon.svg",
+          "tone": "green"
+        },
+        "bounds": {
+          "w": 1100,
+          "h": 700,
+          "minW": 740,
+          "minH": 480
+        },
+        "multiInstance": false,
+        "dock": {
+          "pinnable": true,
+          "defaultPinned": false
+        },
+        "launchpad": {
+          "visible": true,
+          "keywords": ["服务巡检", "健康监控", "拨测", "端口", "SSL", "证书到期", "uptime", "ping"]
+        },
+        "keepAlive": "nap",
+        "aiEntry": {
+          "enabled": true,
+          "label": "巡检分析助手",
+          "description": "结合当前全部监控目标的可用率、延迟与证书到期数据，生成巡检日报或异常排障建议",
+          "quickPrompts": [
+            "根据当前巡检结果生成一份简洁的服务健康日报",
+            "分析当前异常或高延迟目标的可能原因与排查步骤",
+            "整理即将到期证书的续签待办清单"
+          ]
+        },
+        "shortcuts": [
+          {
+            "id": "run_all",
+            "label": "执行全部巡检",
+            "default": "Alt+R",
+            "event": "shortcut:run_all"
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "key": "cert_warn_days",
+        "label": "证书到期预警天数",
+        "type": "number",
+        "default": 14,
+        "description": "HTTPS / TLS 证书剩余有效期少于该天数时自动触发预警"
+      },
+      {
+        "key": "timeout_sec",
+        "label": "默认拨测超时（秒）",
+        "type": "number",
+        "default": 8,
+        "description": "单次 HTTP / TCP / TLS 探测的默认超时上限（2–30 秒）"
+      },
+      {
+        "key": "push_alerts",
+        "label": "异常推送至信息中心",
+        "type": "boolean",
+        "default": true,
+        "description": "探针故障或证书预警时自动写入信息中心与 OS 通知中心"
+      }
+    ]
+  }
+}

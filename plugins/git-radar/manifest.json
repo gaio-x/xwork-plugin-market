@@ -1,0 +1,97 @@
+{
+  "id": "git-radar",
+  "name": "Git 仓库与 CI 动态雷达",
+  "version": "1.0.0",
+  "manifestVersion": 3,
+  "namespace": "gitradar",
+  "description": "统一追踪 GitHub 与自建 Gitea 仓库的新版本 Release、待处理 Issue/PR 与 CI 构建失败动态，并将关键告警自动汇聚至 Xwork 信息中心与通知中心。",
+  "entry": "backend.py",
+  "builtin": false,
+  "permissions": ["ui.inject", "network"],
+  "optional_permissions": ["ai.call"],
+  "icon": {
+    "svg": "icon.svg",
+    "tone": "indigo"
+  },
+  "contributes": {
+    "commands": [
+      "gitradar.sync_all",
+      "gitradar.sync_repo"
+    ],
+    "windows": [
+      {
+        "id": "main",
+        "title": "Git 仓库与 CI 动态雷达",
+        "entry": "window.html",
+        "icon": {
+          "svg": "icon.svg",
+          "tone": "indigo"
+        },
+        "bounds": {
+          "w": 1120,
+          "h": 700,
+          "minW": 760,
+          "minH": 480
+        },
+        "multiInstance": false,
+        "dock": {
+          "pinnable": true,
+          "defaultPinned": false
+        },
+        "launchpad": {
+          "visible": true,
+          "keywords": ["Git", "GitHub", "Gitea", "Release", "Issue", "PR", "CI", "雷达", "仓库动态"]
+        },
+        "keepAlive": "nap",
+        "aiEntry": {
+          "enabled": true,
+          "label": "仓库与发布研判助手",
+          "description": "结合已追踪仓库的最新 Release 变更、待处理 Issue/PR 与 CI 失败事件，快速提炼升级影响或排障建议",
+          "quickPrompts": [
+            "汇总当前所有仓库最近的新版本 Release 与核心变更",
+            "梳理当前失败的 CI 任务并给出优先排查建议",
+            "基于当前未关闭 Issue 整理一份简短的研发周报"
+          ]
+        },
+        "shortcuts": [
+          {
+            "id": "sync_all",
+            "label": "同步全部关注仓库",
+            "default": "Alt+R",
+            "event": "shortcut:sync_all"
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "key": "github_token",
+        "label": "GitHub 访问令牌（可选）",
+        "type": "secret",
+        "default": "",
+        "description": "由本机 DPAPI 加密存储，用于提升 GitHub API 速率上限或访问私有仓库"
+      },
+      {
+        "key": "gitea_token",
+        "label": "Gitea 访问令牌（可选）",
+        "type": "secret",
+        "default": "",
+        "description": "由本机 DPAPI 加密存储，用于访问需要鉴权的自建 Gitea 实例"
+      },
+      {
+        "key": "push_to_feed",
+        "label": "同步新动态至信息中心",
+        "type": "boolean",
+        "default": true,
+        "description": "抓取到新 Release、新 Issue 或 CI 失败时自动去重推送至信息中心与 OS 通知中心"
+      },
+      {
+        "key": "allow_private_host",
+        "label": "允许访问内网自建 Gitea",
+        "type": "boolean",
+        "default": false,
+        "description": "仅当自建 Gitea 部署在局域网/私网 IP 时开启；默认开启 SSRF 防护禁止访问私网地址"
+      }
+    ]
+  }
+}

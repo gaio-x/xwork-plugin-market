@@ -1,6 +1,6 @@
 {
   "generated_by": "xwork",
-  "catalog": "builtin-plugins",
+  "catalog": "official-plugins",
   "plugins": [
     {
       "id": "info-hub",
@@ -22,8 +22,112 @@
       "manifest": "plugins/info-hub/manifest.json",
       "readme": "plugins/info-hub/README.md",
       "download": "plugins/info-hub/info-hub-1.0.0.zip",
-      "sha256": "13f74b338be4f817bef4ed1645819387d47846700ea2fb42e991b0241fe6565c",
-      "size": 11141,
+      "sha256": "e5c1348edacb51f2ca09b27aa803c586e1790ec25c849fa928f6ece4dcf1e87f",
+      "size": 11234,
+      "signature": "signed",
+      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
+    },
+    {
+      "id": "service-watch",
+      "name": "服务巡检",
+      "version": "1.0.0",
+      "description": "本地静默拨测站点、内网接口、TCP 端口与 HTTPS 证书到期状态；异常自动推送至信息中心、通知中心与工作台异常卡，并支持自动化画布编排。",
+      "category": "运维与监控",
+      "author": "xwork",
+      "permissions": [
+        "ui.inject",
+        "network",
+        "automation.extend"
+      ],
+      "optional_permissions": [
+        "ai.call"
+      ],
+      "min_app": "0.1.0",
+      "manifest_version": 3,
+      "namespace": "svcwatch",
+      "builtin": true,
+      "manifest": "plugins/service-watch/manifest.json",
+      "readme": "plugins/service-watch/README.md",
+      "download": "plugins/service-watch/service-watch-1.0.0.zip",
+      "sha256": "84241e31f8f4239e0b0212ea758c1d1236a9a47ef461baef68ff3be4bb589904",
+      "size": 12099,
+      "signature": "signed",
+      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
+    },
+    {
+      "id": "clip-snippets",
+      "name": "剪贴板与片段库",
+      "version": "1.0.0",
+      "description": "本地剪贴板历史归档与可参数化运维/开发常用片段库，支持 {{变量:默认值}} 即时填参复制、敏感凭据自动脱敏与 JSON 导入导出。",
+      "category": "效率与信息",
+      "author": "xwork",
+      "permissions": [
+        "ui.inject"
+      ],
+      "optional_permissions": [
+        "ai.call"
+      ],
+      "min_app": "0.1.0",
+      "manifest_version": 3,
+      "namespace": "clipsnip",
+      "builtin": false,
+      "manifest": "plugins/clip-snippets/manifest.json",
+      "readme": "plugins/clip-snippets/README.md",
+      "download": "plugins/clip-snippets/clip-snippets-1.0.0.zip",
+      "sha256": "fcf3070871a9de362f11689a05faefe1accb7b5d4926d3c86389dc68199f804c",
+      "size": 16230,
+      "signature": "signed",
+      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
+    },
+    {
+      "id": "data-studio",
+      "name": "本地数据表浏览器",
+      "version": "1.0.0",
+      "description": "免配置查看本地 SQLite（.db/.sqlite/.sqlite3）、CSV、TSV 与 JSON 数据表；支持只读 SQL 查询、字段统计、一键导出 CSV 与 AI 辅助写 SQL。",
+      "category": "数据与开发",
+      "author": "xwork",
+      "permissions": [
+        "ui.inject",
+        "fs.read"
+      ],
+      "optional_permissions": [
+        "ai.call"
+      ],
+      "min_app": "0.1.0",
+      "manifest_version": 3,
+      "namespace": "datastudio",
+      "builtin": false,
+      "manifest": "plugins/data-studio/manifest.json",
+      "readme": "plugins/data-studio/README.md",
+      "download": "plugins/data-studio/data-studio-1.0.0.zip",
+      "sha256": "570f8ae4fd4588ba38cb1775564e0c4f58926d42a88498d28a3c5667b9a0f4a2",
+      "size": 14882,
+      "signature": "signed",
+      "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
+    },
+    {
+      "id": "git-radar",
+      "name": "Git 仓库与 CI 动态雷达",
+      "version": "1.0.0",
+      "description": "统一追踪 GitHub 与自建 Gitea 仓库的新版本 Release、待处理 Issue/PR 与 CI 构建失败动态，并将关键告警自动汇聚至 Xwork 信息中心与通知中心。",
+      "category": "数据与开发",
+      "author": "xwork",
+      "permissions": [
+        "ui.inject",
+        "network"
+      ],
+      "optional_permissions": [
+        "ai.call"
+      ],
+      "min_app": "0.1.0",
+      "manifest_version": 3,
+      "namespace": "gitradar",
+      "builtin": false,
+      "manifest": "plugins/git-radar/manifest.json",
+      "readme": "plugins/git-radar/README.md",
+      "download": "plugins/git-radar/git-radar-1.0.0.zip",
+      "sha256": "b729b40092b4dbee06d8fc681b0ca1ca18bdf0917473dab23a0892eb190298a5",
+      "size": 13719,
       "signature": "signed",
       "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     }

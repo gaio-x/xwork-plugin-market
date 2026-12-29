@@ -1,0 +1,96 @@
+{
+  "id": "data-studio",
+  "name": "本地数据表浏览器",
+  "version": "1.0.0",
+  "manifestVersion": 3,
+  "namespace": "datastudio",
+  "description": "免配置查看本地 SQLite（.db/.sqlite/.sqlite3）、CSV、TSV 与 JSON 数据表；支持只读 SQL 查询、字段统计、一键导出 CSV 与 AI 辅助写 SQL。",
+  "entry": "backend.py",
+  "builtin": false,
+  "permissions": ["ui.inject", "fs.read"],
+  "optional_permissions": ["ai.call"],
+  "icon": {
+    "svg": "icon.svg",
+    "tone": "teal"
+  },
+  "contributes": {
+    "commands": [
+      "datastudio.inspect_file",
+      "datastudio.query_sql"
+    ],
+    "file_actions": [
+      {
+        "id": "datastudio.open_in_studio",
+        "label": "用数据表浏览器查看",
+        "command": "datastudio.inspect_file",
+        "when": {
+          "ext": [".db", ".sqlite", ".sqlite3", ".csv", ".tsv", ".json"]
+        },
+        "args": {
+          "path": "${path}"
+        }
+      }
+    ],
+    "windows": [
+      {
+        "id": "main",
+        "title": "本地数据表浏览器",
+        "entry": "window.html",
+        "icon": {
+          "svg": "icon.svg",
+          "tone": "teal"
+        },
+        "bounds": {
+          "w": 1160,
+          "h": 720,
+          "minW": 780,
+          "minH": 500
+        },
+        "multiInstance": false,
+        "dock": {
+          "pinnable": true,
+          "defaultPinned": false
+        },
+        "launchpad": {
+          "visible": true,
+          "keywords": ["数据表", "SQLite", "CSV", "TSV", "JSON", "SQL", "数据库", "表格浏览"]
+        },
+        "keepAlive": "nap",
+        "aiEntry": {
+          "enabled": true,
+          "label": "SQL 与数据洞察助手",
+          "description": "结合当前打开数据表的字段结构与样本数据，自动生成只读 SQL 查询、解释数据分布或排查异常值",
+          "quickPrompts": [
+            "根据当前表结构帮我写一条按核心维度分组汇总的 SQL",
+            "分析当前样本数据的字段含义与潜在数据质量问题",
+            "帮我写一条排查重复记录与空值占比的 SQL 语句"
+          ]
+        },
+        "shortcuts": [
+          {
+            "id": "run_sql",
+            "label": "执行只读 SQL 查询",
+            "default": "Alt+Enter",
+            "event": "shortcut:run_sql"
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "key": "max_rows",
+        "label": "单次查询最大返回行数",
+        "type": "number",
+        "default": 200,
+        "description": "表格预览与只读 SQL 查询单次最多展示的行数（50–1000）"
+      },
+      {
+        "key": "max_file_mb",
+        "label": "单文件读取上限（MB）",
+        "type": "number",
+        "default": 24,
+        "description": "防止误选超大库文件阻塞本地内存（4–64 MB）"
+      }
+    ]
+  }
+}

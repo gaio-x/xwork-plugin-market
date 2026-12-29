@@ -1,0 +1,84 @@
+{
+  "id": "clip-snippets",
+  "name": "剪贴板与片段库",
+  "version": "1.0.0",
+  "manifestVersion": 3,
+  "namespace": "clipsnip",
+  "description": "本地剪贴板历史归档与可参数化运维/开发常用片段库，支持 {{变量:默认值}} 即时填参复制、敏感凭据自动脱敏与 JSON 导入导出。",
+  "entry": "backend.py",
+  "builtin": false,
+  "permissions": ["ui.inject"],
+  "optional_permissions": ["ai.call"],
+  "icon": {
+    "svg": "icon.svg",
+    "tone": "purple"
+  },
+  "contributes": {
+    "commands": [
+      "clipsnip.list_snippets",
+      "clipsnip.save_snippet",
+      "clipsnip.render_template"
+    ],
+    "windows": [
+      {
+        "id": "main",
+        "title": "剪贴板与片段库",
+        "entry": "window.html",
+        "icon": {
+          "svg": "icon.svg",
+          "tone": "purple"
+        },
+        "bounds": {
+          "w": 1080,
+          "h": 680,
+          "minW": 740,
+          "minH": 480
+        },
+        "multiInstance": false,
+        "dock": {
+          "pinnable": true,
+          "defaultPinned": false
+        },
+        "launchpad": {
+          "visible": true,
+          "keywords": ["剪贴板", "片段库", "命令模板", "snippets", "clipboard", "模板变量", "复制"]
+        },
+        "keepAlive": "nap",
+        "aiEntry": {
+          "enabled": true,
+          "label": "片段模板助手",
+          "description": "结合当前选中的片段内容，帮你将硬编码命令改写为 {{变量:默认值}} 模板、解释参数或补充排查脚本",
+          "quickPrompts": [
+            "将当前片段改写为带 {{变量:默认值}} 的通用运维模板",
+            "逐条解释当前命令片段的参数含义与潜在风险",
+            "按当前分组风格帮我补充 3 条高频排查命令片段"
+          ]
+        },
+        "shortcuts": [
+          {
+            "id": "new_snippet",
+            "label": "新建常用片段",
+            "default": "Alt+N",
+            "event": "shortcut:new_snippet"
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "key": "mask_secrets",
+        "label": "历史记录自动脱敏凭据",
+        "type": "boolean",
+        "default": true,
+        "description": "写入本地剪贴板历史前自动遮蔽 Token、API Key、Bearer 凭据与常见密码参数"
+      },
+      {
+        "key": "max_history",
+        "label": "本地历史最大保留条数",
+        "type": "number",
+        "default": 100,
+        "description": "超出上限时自动淘汰最早的未置顶历史记录（范围 20–300）"
+      }
+    ]
+  }
+}
