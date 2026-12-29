@@ -1,0 +1,88 @@
+{
+  "id": "info-hub",
+  "name": "信息中心",
+  "version": "1.0.0",
+  "manifestVersion": 3,
+  "namespace": "infohub",
+  "description": "本地优先的外部信息源聚合与阅读工作台：支持 RSS/Atom、JSON Feed、本地 Webhook 与插件动态接入，一键转为任务、问题单或入库笔记。",
+  "entry": "backend.py",
+  "builtin": true,
+  "permissions": ["ui.inject"],
+  "optional_permissions": ["ai.call"],
+  "icon": {
+    "svg": "icon.svg",
+    "tone": "indigo"
+  },
+  "contributes": {
+    "commands": [
+      "infohub.refresh_all"
+    ],
+    "windows": [
+      {
+        "id": "main",
+        "title": "信息中心",
+        "entry": "window.html",
+        "icon": {
+          "svg": "icon.svg",
+          "tone": "indigo"
+        },
+        "bounds": {
+          "w": 1160,
+          "h": 720,
+          "minW": 760,
+          "minH": 500
+        },
+        "multiInstance": false,
+        "dock": {
+          "pinnable": true,
+          "defaultPinned": false
+        },
+        "launchpad": {
+          "visible": true,
+          "keywords": ["信息中心", "外部信息源", "RSS", "订阅", "告警", "新闻", "Webhook", "feed"]
+        },
+        "keepAlive": "nap",
+        "aiEntry": {
+          "enabled": true,
+          "label": "信息中心 AI 晨报",
+          "description": "基于当前阅读条目与未读外部信息源，生成今日晨报、核心要点或告警研判建议",
+          "quickPrompts": [
+            "为我生成今日未读信息晨报（区分告警与订阅）",
+            "提炼当前条目的核心要点与可执行建议",
+            "评估当前条目是否需要转为高优问题单"
+          ]
+        },
+        "shortcuts": [
+          {
+            "id": "refresh",
+            "label": "刷新全部信息源",
+            "default": "Alt+R",
+            "event": "shortcut:refresh"
+          },
+          {
+            "id": "mark_read",
+            "label": "切换当前已读状态",
+            "default": "Alt+M",
+            "event": "shortcut:mark_read"
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "key": "auto_mark_read",
+        "label": "打开即标已读",
+        "type": "boolean",
+        "default": true,
+        "description": "点击列表条目阅读正文时自动将其标记为已读"
+      },
+      {
+        "key": "default_group",
+        "label": "新建源默认分组",
+        "type": "string",
+        "default": "默认分组",
+        "description": "添加新订阅源或 Webhook 源时的默认分组名称"
+      }
+    ]
+  }
+}
