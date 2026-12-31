@@ -5,8 +5,8 @@
     {
       "id": "info-hub",
       "name": "信息中心",
-      "version": "2.0.0",
-      "description": "本地优先的外部信息源聚合与阅读工作台：支持 RSS/Atom、JSON Feed、本地 Webhook 与插件动态接入，一键转为任务、问题单或入库笔记。",
+      "version": "2.1.0",
+      "description": "本地优先的外部信息源聚合与阅读工作台：支持 RSS/Atom、JSON Feed、本地 Webhook 与插件动态接入，支持可取消后台刷新、顶栏灵动岛进度、Ctrl+K 全局检索、桌面小组件、窗内流式 AI 速读及一键转任务/问题单/笔记。",
       "category": "效率与信息",
       "author": "xwork",
       "permissions": [
@@ -23,23 +23,25 @@
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNNCAxMWE5IDkgMCAwIDEgOSA5IiAvPgogIDxwYXRoIGQ9Ik00IDRhMTYgMTYgMCAwIDEgMTYgMTYiIC8+CiAgPGNpcmNsZSBjeD0iNSIgY3k9IjE5IiByPSIxLjUiIGZpbGw9ImN1cnJlbnRDb2xvciIgLz4KPC9zdmc+Cg==",
       "manifest": "plugins/info-hub/manifest.json",
       "readme": "plugins/info-hub/README.md",
-      "download": "plugins/info-hub/info-hub-2.0.0.zip",
-      "sha256": "3077638578dfd1bf825f3805d934cab9c58b593f719df0bc1b9501db624f4ecb",
-      "size": 11291,
+      "download": "plugins/info-hub/info-hub-2.1.0.zip",
+      "sha256": "89593f5fd1a38fd6f2ebeeba021124c07fa1e40cafffcab467f7c210fcaae229",
+      "size": 15599,
       "signature": "signed",
       "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     },
     {
       "id": "service-watch",
       "name": "服务巡检",
-      "version": "2.0.0",
-      "description": "本地静默拨测站点、内网接口、TCP 端口与 HTTPS 证书到期状态；异常自动推送至信息中心、通知中心与工作台异常卡，并支持自动化画布编排。",
+      "version": "2.1.0",
+      "description": "本地静默拨测站点、内网接口、TCP 端口与 HTTPS 证书到期状态；支持隔离 SQLite 历史与 P95 延迟统计、可取消后台批量巡检、顶栏灵动岛进度、Ctrl+K 快搜、桌面健康小组件、窗内流式 AI 异常诊断与 CSV 报告导出。",
       "category": "运维与监控",
       "author": "xwork",
       "permissions": [
         "ui.inject",
         "network",
-        "automation.extend"
+        "automation.extend",
+        "feeds.write",
+        "work.extend"
       ],
       "optional_permissions": [
         "ai.call"
@@ -52,23 +54,26 @@
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cG9seWxpbmUgcG9pbnRzPSIyMiAxMiAxOCAxMiAxNSAyMSA5IDMgNiAxMiAyIDEyIiAvPgo8L3N2Zz4K",
       "manifest": "plugins/service-watch/manifest.json",
       "readme": "plugins/service-watch/README.md",
-      "download": "plugins/service-watch/service-watch-2.0.0.zip",
-      "sha256": "df522039e30544df5661d53b2c7153ac367e66f9de598bbda28782e685671c58",
-      "size": 12003,
+      "download": "plugins/service-watch/service-watch-2.1.0.zip",
+      "sha256": "b91373a45c934ed160da97ec02d903f9fdce3cc89cb7b8345f8688df9fbccd8a",
+      "size": 17086,
       "signature": "signed",
       "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     },
     {
       "id": "clip-snippets",
       "name": "剪贴板与片段库",
-      "version": "2.0.0",
-      "description": "本地剪贴板历史归档与可参数化运维/开发常用片段库，支持 {{变量:默认值}} 即时填参复制、敏感凭据自动脱敏与 JSON 导入导出。",
+      "version": "2.1.0",
+      "description": "本地剪贴板历史归档（隔离 SQLite 存储）与可参数化运维/开发常用片段库：支持系统剪贴板受控采集与复制、Ctrl+K 全局快搜片段、{{变量:默认值}} 即时填参、窗内流式 AI 模板化、敏感凭据自动脱敏与 JSON 导入导出。",
       "category": "效率与信息",
       "author": "xwork",
       "permissions": [
-        "ui.inject"
+        "ui.inject",
+        "clipboard.write",
+        "work.extend"
       ],
       "optional_permissions": [
+        "clipboard.read",
         "ai.call"
       ],
       "min_app": "2.0.0",
@@ -79,17 +84,17 @@
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxyZWN0IHg9IjgiIHk9IjIuNSIgd2lkdGg9IjgiIGhlaWdodD0iMy41IiByeD0iMS4yIi8+CiAgPHBhdGggZD0iTTggNC41SDZhMiAyIDAgMCAwLTIgMnYxM2EyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJ2LTEzYTIgMiAwIDAgMC0yLTJoLTIiLz4KICA8cGF0aCBkPSJNOC41IDExLjVoNyIvPgogIDxwYXRoIGQ9Ik04LjUgMTUuNWg0LjUiLz4KICA8Y2lyY2xlIGN4PSIxNi41IiBjeT0iMTUuNSIgcj0iMSIvPgo8L3N2Zz4K",
       "manifest": "plugins/clip-snippets/manifest.json",
       "readme": "plugins/clip-snippets/README.md",
-      "download": "plugins/clip-snippets/clip-snippets-2.0.0.zip",
-      "sha256": "61e02c7e5dccc4a539defd4ff4c118ca6fbe40533afc69fec93bc32a3b960932",
-      "size": 16215,
+      "download": "plugins/clip-snippets/clip-snippets-2.1.0.zip",
+      "sha256": "7e9108e4a5a4187dd5ec71fecf74134fb34105bde1c21d3c5263e850f307f641",
+      "size": 18613,
       "signature": "signed",
       "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     },
     {
       "id": "data-studio",
       "name": "本地数据表浏览器",
-      "version": "2.0.0",
-      "description": "免配置查看本地 SQLite（.db/.sqlite/.sqlite3）、CSV、TSV 与 JSON 数据表；支持只读 SQL 查询、字段统计、一键导出 CSV 与 AI 辅助写 SQL。",
+      "version": "2.1.0",
+      "description": "免配置查看本地 SQLite（.db/.sqlite/.sqlite3）、CSV、TSV 与 JSON 数据表：支持自定义文件打开器直达、大文件分块只读快照、只读 SQL 查询、字段统计、可取消后台导出 CSV 与窗内流式 AI 辅助写 SQL。",
       "category": "数据与开发",
       "author": "xwork",
       "permissions": [
@@ -107,22 +112,24 @@
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxlbGxpcHNlIGN4PSIxMiIgY3k9IjUuNSIgcng9IjcuNSIgcnk9IjIuOCIvPgogIDxwYXRoIGQ9Ik00LjUgNS41djZjMCAxLjU1IDMuMzYgMi44IDcuNSAyLjhzNy41LTEuMjUgNy41LTIuOHYtNiIvPgogIDxwYXRoIGQ9Ik00LjUgMTEuNXY2LjVjMCAxLjU1IDMuMzYgMi44IDcuNSAyLjhzNy41LTEuMjUgNy41LTIuOHYtNi41Ii8+CiAgPHBhdGggZD0iTTkuNSAxNS41aDUiLz4KPC9zdmc+Cg==",
       "manifest": "plugins/data-studio/manifest.json",
       "readme": "plugins/data-studio/README.md",
-      "download": "plugins/data-studio/data-studio-2.0.0.zip",
-      "sha256": "fbaf750f776ce3e00fccf53fbfd9dee414dcb9a3283813f904054e4c020fc498",
-      "size": 14865,
+      "download": "plugins/data-studio/data-studio-2.1.0.zip",
+      "sha256": "3300f826222226628f127c48adf1360b0202e70e983609c6d52fa8789b2b1398",
+      "size": 16787,
       "signature": "signed",
       "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     },
     {
       "id": "git-radar",
       "name": "Git 仓库与 CI 动态雷达",
-      "version": "2.0.0",
-      "description": "统一追踪 GitHub 与自建 Gitea 仓库的新版本 Release、待处理 Issue/PR 与 CI 构建失败动态，并将关键告警自动汇聚至 Xwork 信息中心与通知中心。",
+      "version": "2.1.0",
+      "description": "统一追踪 GitHub 与自建 Gitea 仓库的新版本 Release、待处理 Issue/PR 与 CI 构建失败动态：支持隔离 SQLite 事件库、可取消后台同步与灵动岛进度、Ctrl+K 快搜、桌面动态小组件、窗内流式 AI 变更研判，并将关键告警自动汇聚至 Xwork 信息中心。",
       "category": "数据与开发",
       "author": "xwork",
       "permissions": [
         "ui.inject",
-        "network"
+        "network",
+        "feeds.write",
+        "work.extend"
       ],
       "optional_permissions": [
         "ai.call"
@@ -135,9 +142,9 @@
       "icon_data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxjaXJjbGUgY3g9IjYuNSIgY3k9IjYuNSIgcj0iMi41Ii8+CiAgPGNpcmNsZSBjeD0iMTcuNSIgY3k9IjYuNSIgcj0iMi41Ii8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxNy41IiByPSIyLjUiLz4KICA8cGF0aCBkPSJNNi41IDl2MmE0IDQgMCAwIDAgNCA0SDEyIi8+CiAgPHBhdGggZD0iTTE3LjUgOXYyYTQgNCAwIDAgMS00IDRIMTIiLz4KPC9zdmc+Cg==",
       "manifest": "plugins/git-radar/manifest.json",
       "readme": "plugins/git-radar/README.md",
-      "download": "plugins/git-radar/git-radar-2.0.0.zip",
-      "sha256": "2cfd3a123f2527464f5f431ecc3aa94905a27e56801a54629b6248ca2b33e44f",
-      "size": 13747,
+      "download": "plugins/git-radar/git-radar-2.1.0.zip",
+      "sha256": "2d98b2dbff34b805d53beb49fcb99ceca8f4060aa8a9788e33c205720a0360f7",
+      "size": 17587,
       "signature": "signed",
       "publisher": "23c15b347e6c89829047135cafea97e5112b949a9ddd26d71a3010e2d170e373"
     }

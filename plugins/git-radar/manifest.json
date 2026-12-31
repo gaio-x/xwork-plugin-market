@@ -1,25 +1,53 @@
 {
   "id": "git-radar",
   "name": "Git 仓库与 CI 动态雷达",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "manifestVersion": 3,
   "namespace": "gitradar",
   "engines": {
     "xwork": ">=2.0.0"
   },
-  "description": "统一追踪 GitHub 与自建 Gitea 仓库的新版本 Release、待处理 Issue/PR 与 CI 构建失败动态，并将关键告警自动汇聚至 Xwork 信息中心与通知中心。",
+  "description": "统一追踪 GitHub 与自建 Gitea 仓库的新版本 Release、待处理 Issue/PR 与 CI 构建失败动态：支持隔离 SQLite 事件库、可取消后台同步与灵动岛进度、Ctrl+K 快搜、桌面动态小组件、窗内流式 AI 变更研判，并将关键告警自动汇聚至 Xwork 信息中心。",
   "entry": "backend.py",
   "builtin": false,
-  "permissions": ["ui.inject", "network"],
+  "isolation": "subprocess",
+  "permissions": ["ui.inject", "network", "feeds.write", "work.extend"],
   "optional_permissions": ["ai.call"],
   "icon": {
     "svg": "icon.svg",
     "tone": "indigo"
   },
+  "limits": {
+    "command_ms": 20000,
+    "route_ms": 15000,
+    "concurrent": 4,
+    "long_running": false,
+    "memory_mb": 512
+  },
   "contributes": {
     "commands": [
       "gitradar.sync_all",
-      "gitradar.sync_repo"
+      "gitradar.sync_repo",
+      "gitradar.widget_data"
+    ],
+    "providers": [
+      {
+        "seam": "spotlight.query",
+        "id": "gitradar.spotlight",
+        "label": "Git 动态与 Release 快搜",
+        "priority": 11
+      }
+    ],
+    "widgets": [
+      {
+        "id": "radar",
+        "title": "Git 仓库动态雷达",
+        "description": "展示最新 Release、开放 Issue/PR 与 CI 告警计数",
+        "size": "2x1",
+        "refreshSec": 120,
+        "command": "gitradar.widget_data",
+        "route": "plugin-win:git-radar:main"
+      }
     ],
     "windows": [
       {

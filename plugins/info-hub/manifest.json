@@ -1,13 +1,13 @@
 {
   "id": "info-hub",
   "name": "信息中心",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "manifestVersion": 3,
   "namespace": "infohub",
   "engines": {
     "xwork": ">=2.0.0"
   },
-  "description": "本地优先的外部信息源聚合与阅读工作台：支持 RSS/Atom、JSON Feed、本地 Webhook 与插件动态接入，一键转为任务、问题单或入库笔记。",
+  "description": "本地优先的外部信息源聚合与阅读工作台：支持 RSS/Atom、JSON Feed、本地 Webhook 与插件动态接入，支持可取消后台刷新、顶栏灵动岛进度、Ctrl+K 全局检索、桌面小组件、窗内流式 AI 速读及一键转任务/问题单/笔记。",
   "entry": "backend.py",
   "builtin": true,
   "permissions": ["ui.inject"],
@@ -16,9 +16,36 @@
     "svg": "icon.svg",
     "tone": "indigo"
   },
+  "limits": {
+    "command_ms": 15000,
+    "route_ms": 15000,
+    "concurrent": 4,
+    "long_running": false,
+    "memory_mb": 512
+  },
   "contributes": {
     "commands": [
-      "infohub.refresh_all"
+      "infohub.refresh_all",
+      "infohub.widget_data"
+    ],
+    "providers": [
+      {
+        "seam": "spotlight.query",
+        "id": "infohub.spotlight",
+        "label": "信息中心条目快搜",
+        "priority": 15
+      }
+    ],
+    "widgets": [
+      {
+        "id": "overview",
+        "title": "信息中心摘要",
+        "description": "展示未读外部信息、高优告警计数与最新条目",
+        "size": "2x1",
+        "refreshSec": 60,
+        "command": "infohub.widget_data",
+        "route": "plugin-win:info-hub:main"
+      }
     ],
     "windows": [
       {

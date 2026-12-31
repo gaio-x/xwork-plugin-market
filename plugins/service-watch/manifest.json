@@ -1,25 +1,52 @@
 {
   "id": "service-watch",
   "name": "服务巡检",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "manifestVersion": 3,
   "namespace": "svcwatch",
   "engines": {
     "xwork": ">=2.0.0"
   },
-  "description": "本地静默拨测站点、内网接口、TCP 端口与 HTTPS 证书到期状态；异常自动推送至信息中心、通知中心与工作台异常卡，并支持自动化画布编排。",
+  "description": "本地静默拨测站点、内网接口、TCP 端口与 HTTPS 证书到期状态；支持隔离 SQLite 历史与 P95 延迟统计、可取消后台批量巡检、顶栏灵动岛进度、Ctrl+K 快搜、桌面健康小组件、窗内流式 AI 异常诊断与 CSV 报告导出。",
   "entry": "backend.py",
   "builtin": true,
-  "permissions": ["ui.inject", "network", "automation.extend"],
+  "permissions": ["ui.inject", "network", "automation.extend", "feeds.write", "work.extend"],
   "optional_permissions": ["ai.call"],
   "icon": {
     "svg": "icon.svg",
     "tone": "green"
   },
+  "limits": {
+    "command_ms": 20000,
+    "route_ms": 15000,
+    "concurrent": 4,
+    "long_running": false,
+    "memory_mb": 512
+  },
   "contributes": {
     "commands": [
       "svcwatch.run_all",
-      "svcwatch.probe_one"
+      "svcwatch.probe_one",
+      "svcwatch.widget_data"
+    ],
+    "providers": [
+      {
+        "seam": "spotlight.query",
+        "id": "svcwatch.spotlight",
+        "label": "服务巡检状态快搜",
+        "priority": 12
+      }
+    ],
+    "widgets": [
+      {
+        "id": "health",
+        "title": "服务健康看板",
+        "description": "实时展示服务正常/预警/异常数量与告警目标",
+        "size": "2x1",
+        "refreshSec": 60,
+        "command": "svcwatch.widget_data",
+        "route": "plugin-win:service-watch:main"
+      }
     ],
     "flow_nodes": [
       {
@@ -62,7 +89,7 @@
         "aiEntry": {
           "enabled": true,
           "label": "巡检分析助手",
-          "description": "结合当前全部监控目标的可用率、延迟与证书到期数据，生成巡检日报或异常排障建议",
+          "description": "结合当前全部监控目标的可用率、P95 延迟与证书到期数据，生成巡检日报或异常排障建议",
           "quickPrompts": [
             "根据当前巡检结果生成一份简洁的服务健康日报",
             "分析当前异常或高延迟目标的可能原因与排查步骤",
